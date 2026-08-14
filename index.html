@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c5ce7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Little English Star</title>
+<style>
+:root{--bg:#fff9f0;--card:#fff;--ink:#27324a;--muted:#728096;--p:#6c5ce7;--p2:#ff78a2;--gold:#ffd166;--green:#42c98a;--line:#eee4d6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fffaf1,#f7f3ff);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{border:0;cursor:pointer}.top{position:sticky;top:0;z-index:10;background:#fffffff0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 15px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:9px;align-items:center}.brand .logo{font-size:34px}.brand b{display:block;font-size:18px}.brand small{color:var(--muted)}
+.icon{background:#f0edff;padding:9px 12px;border-radius:14px}main{max-width:700px;margin:auto;padding:15px 15px 40px}.screen{display:none}.screen.active{display:block}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#6c5ce7,#9a89ff);border-radius:28px;padding:21px;box-shadow:0 15px 35px #6c5ce733;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.hero:after{content:"✨ 🌈 ⭐";position:absolute;right:10px;bottom:8px;font-size:27px;opacity:.8}
+.hero h1{margin:0 0 7px;font-size:28px}.hero p{margin:0 0 15px;max-width:500px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffff22;border-radius:16px;padding:9px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:12px}
+.character{margin:15px 0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:0 7px 20px #554a6d0b}.char{font-size:55px;animation:bounce 2s infinite}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.character b{font-size:18px}.character p{margin:3px 0;color:var(--muted)}
+.title{display:flex;justify-content:space-between;align-items:center;margin:19px 2px 10px}.title h2{font-size:20px;margin:0}.link{background:transparent;color:var(--p);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px;text-align:left;min-height:128px;box-shadow:0 6px 18px #554a6d0a;transition:.15s}.tile:active{transform:scale(.96)}.tile span{display:block;font-size:36px;margin-bottom:7px}.tile b{font-size:16px}.tile small{display:block;color:var(--muted);margin-top:4px}
+.back{background:transparent;color:var(--p);font-weight:900;padding:4px 0 13px}.panel{background:#fff;border:1px solid var(--line);border-radius:25px;padding:20px;text-align:center;box-shadow:0 8px 24px #554a6d0b}.big{font-size:75px}.english{font-size:40px;font-weight:950;color:var(--p)}.meaning{font-size:24px;font-weight:900}.primary{background:var(--p);color:#fff;padding:12px 16px;border-radius:15px;font-weight:900;margin:5px}.secondary{background:#f1efff;color:var(--p);padding:12px 16px;border-radius:15px;font-weight:900;margin:5px}
+input{width:100%;padding:13px;border:2px solid var(--line);border-radius:15px;background:#fffaf4;color:var(--ink);text-align:center;font-size:18px;margin:10px 0;outline:none}input:focus{border-color:#a9a1f4}.result{min-height:25px;font-weight:900}.good{color:#15965a}.bad{color:#d64b68}.options{display:grid;gap:10px;margin-top:15px}.option{background:#fffaf4;border:2px solid var(--line);padding:13px;border-radius:16px;font-weight:900;color:var(--ink)}
+.cards{display:grid;gap:9px}.word{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px}.word .pic{font-size:34px}.word .info{flex:1;text-align:left}.word b{display:block}.word small{color:var(--muted)}.word button{background:#f1efff;color:var(--p);border-radius:12px;padding:8px}
+.bar{height:15px;background:#eee9ff;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c5ce7,#ff78a2);border-radius:20px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.badge{background:#fffaf0;border:1px solid var(--line);border-radius:17px;padding:12px}.badge span{display:block;font-size:32px}.badge.lock{opacity:.45;filter:grayscale(1)}.parent{background:#fff7df;border:1px solid #f1dfaa;border-radius:18px;padding:14px;text-align:left}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px;display:flex;align-items:center;gap:12px}.lesson .emoji{font-size:48px}.lesson p{margin:3px 0;color:var(--muted)}.go{margin-left:auto;background:var(--p);color:#fff;padding:10px 13px;border-radius:13px;font-weight:900}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#27324a;color:#fff;padding:12px 18px;border-radius:18px;opacity:0;transition:.3s;z-index:50;font-weight:800}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:420px){main{padding:12px}.grid{gap:8px}.tile{min-height:118px;padding:13px}}
+
+/* Mobile compatibility layer */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { min-width:280px; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+button { touch-action:manipulation; -webkit-appearance:none; appearance:none; }
+input { -webkit-appearance:none; appearance:none; }
+img,svg { max-width:100%; height:auto; }
+@media (max-width:360px){
+  .hero h1{font-size:24px}.hero{padding:17px}.brand b{font-size:16px}
+  .brand small{font-size:11px}.grid{grid-template-columns:1fr 1fr}
+  .tile{min-height:112px;padding:12px}.tile span{font-size:30px}
+  .english{font-size:34px}.meaning{font-size:21px}.big{font-size:64px}
+  .primary,.secondary{padding:11px 13px}
+}
+@media (min-width:700px){
+  main{padding-left:24px;padding-right:24px}
+}
+
+
+<style>
+.adventure-step{display:flex;align-items:center;gap:10px;background:#fffaf4;border:1px solid var(--line);border-radius:16px;padding:11px;margin:7px 0}
+.adventure-step.done{background:#ecfff5;border-color:#bcefd2}
+.step-icon{font-size:28px}.step-info{flex:1}.step-info b{display:block}.step-info small{color:var(--muted)}
+
+/* v6 natural-motion animation pack */
+.motion-stage{position:relative;min-height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#f4f1ff,#fff)}
+.foxy-real{position:relative;font-size:86px;display:inline-block;filter:drop-shadow(0 8px 7px rgba(0,0,0,.14));animation:foxyBreath 3.2s ease-in-out infinite}
+.foxy-real::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:13px;border-radius:50%;background:rgba(39,50,74,.14);filter:blur(5px);animation:shadowBreath 3.2s ease-in-out infinite}
+.foxy-real.happy{animation:foxyHappy 1.1s cubic-bezier(.2,.8,.2,1)}
+.foxy-real.jump{animation:foxyJump .8s cubic-bezier(.2,.9,.3,1)}
+@keyframes foxyBreath{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1deg)}}
+@keyframes shadowBreath{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.82);opacity:.35}}
+@keyframes foxyHappy{0%{transform:scale(1) rotate(0)}20%{transform:scale(1.08) rotate(-5deg)}40%{transform:scale(1.04) rotate(5deg)}60%{transform:scale(1.08) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes foxyJump{0%{transform:translateY(0)}45%{transform:translateY(-38px) rotate(-4deg)}75%{transform:translateY(-10px) rotate(3deg)}100%{transform:translateY(0)}}
+.sparkle-layer{position:absolute;inset:0;pointer-events:none}
+.spark{position:absolute;font-size:24px;opacity:0;animation:sparkFly 1.15s ease-out forwards}
+@keyframes sparkFly{0%{opacity:0;transform:translate(0,12px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.25) rotate(25deg)}}
+.reward-pop{animation:rewardPop .65s cubic-bezier(.2,.9,.2,1)}
+@keyframes rewardPop{0%{transform:scale(.7);opacity:.2}65%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.wiggle{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+
+</style>
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">🌟</span><div><b>Little English Star</b><small>শিখি • খেলি • হাসি</small></div></div><button class="icon" id="sound">🔊</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><h1>চলো English শিখি! 🌈</h1><p>প্রতিদিন একটু একটু করে—শেখা হবে আনন্দের, আর ছোট্ট জয়গুলো হবে আমাদের Stars! ⭐</p><div class="stats"><div class="stat"><b id="stars">0</b><span>⭐ Stars</span></div><div class="stat"><b id="streak">0</b><span>🔥 Days</span></div><div class="stat"><b id="learned">0</b><span>📚 Words</span></div></div></div>
+
+<div class="motion-stage" id="foxyStage">
+  <div class="foxy-real" id="foxyReal">🦊</div>
+  <div class="sparkle-layer" id="sparkles"></div>
+</div>
+<div class="character"><div class="char">🦊</div><div><b>আমি Foxy! তোমার English বন্ধু।</b><p>ভুল করলে মন খারাপ নয়—আবার চেষ্টা করলেই Star! 🌟</p></div></div>
+<div class="title"><h2>আজকের Lesson 📚</h2><button class="link" data-go="words">সব শব্দ</button></div>
+<div class="lesson"><div class="emoji">🐱</div><div><b>আজকের শব্দ: Cat</b><p>Cat = বিড়াল</p></div><button class="go" data-go="word">শিখি</button></div>
+<div class="title"><h2>আজ কী খেলবে? 🎮</h2></div>
+<div class="grid">
+<button class="tile" data-go="spelling"><span>✏️</span><b>Spelling Game</b><small>বানান লিখে Stars পাও</small></button>
+<button class="tile" data-go="quiz"><span>🎯</span><b>Picture Quiz</b><small>ছবি দেখে শব্দ বেছে নাও</small></button>
+<button class="tile" data-go="words"><span>🧸</span><b>Word Garden</b><small>ছবি ও শব্দ শিখি</small></button>
+<button class="tile" data-go="speaking"><span>🎤</span><b>Say It!</b><small>শুনে ইংরেজি বলি</small></button>
+<button class="tile" data-go="story"><span>📖</span><b>Little Story</b><small>সহজ গল্প পড়ি</small></button>
+<button class="tile" data-go="progress"><span>🏆</span><b>My Rewards</b><small>Level ও Badge দেখি</small></button>
+
+<button class="tile" data-go="alphabet"><span>🔤</span><b>A–Z World</b><small>অক্ষর ও শব্দ শিখি</small></button>
+<button class="tile" data-go="numbers"><span>🔢</span><b>Number Fun</b><small>1 থেকে 20 খেলতে খেলতে</small></button>
+<button class="tile" data-go="colors"><span>🎨</span><b>Colors & Shapes</b><small>রং ও আকার শিখি</small></button>
+<button class="tile" data-go="daily"><span>⏰</span><b>Today's 10 Min</b><small>আজকের ছোট্ট পথ</small></button>
+</div>
+</section>
+
+<section id="word" class="screen"><button class="back" data-go="home">← Home</button><div class="panel" id="wordCard"></div></section>
+<section id="words" class="screen"><button class="back" data-go="home">← Home</button><div class="title"><h2>🧸 Word Garden</h2><span id="categoryCount"></span></div><div id="wordList" class="cards"></div></section>
+<section id="spelling" class="screen"><button class="back" data-go="home">← Home</button><div class="panel"><div id="spellEmoji" class="big"></div><div id="spellMeaning" class="meaning"></div><p>ইংরেজি বানান লিখো ✏️</p><input id="spellInput" placeholder="Type the spelling..." autocomplete="off"><button class="primary" id="check">Check ⭐</button><button class="secondary" id="listen">🔊 শুনি</button><p id="spellResult" class="result"></p><button class="primary" id="nextSpell">Next →</button></div></section>
+<section id="quiz" class="screen"><button class="back" data-go="home">← Home</button><div class="panel"><div id="quizEmoji" class="big"></div><h2>এই ছবিটির English কী? 🤔</h2><div id="options" class="options"></div><p id="quizResult" class="result"></p></div></section>
+<section id="speaking" class="screen"><button class="back" data-go="home">← Home</button><div class="panel"><div class="big">🎤</div><h2 id="sentence"></h2><button class="secondary" id="hear">🔊 আগে শুনি</button><button class="primary" id="speakBtn">🎤 এবার বলি</button><p id="speech" class="result"></p></div></section>
+<section id="story" class="screen"><button class="back" data-go="home">← Home</button><div class="panel"><div class="big">🐰🌼</div><h2>Mimi and the Flower</h2><p><b>Mimi is a little rabbit.</b><br>Mimi sees a flower.<br>The flower is beautiful.<br><b>Mimi is happy!</b> 😊</p><button class="secondary" id="storyHear">🔊 শুনি</button><button class="primary" id="storyDone">⭐ পড়া শেষ!</button><p id="storyMsg" class="result"></p></div></section>
+
+<section id="alphabet" class="screen"><button class="back" data-go="home">← Home</button>
+<div class="panel"><div class="big" id="azEmoji">🍎</div><div class="english" id="azLetter">A</div><div class="meaning" id="azWord">Apple — আপেল</div>
+<p id="azSentence">A is for Apple.</p><button class="secondary" id="azHear">🔊 শুনি</button><button class="primary" id="azNext">Next ⭐</button><p id="azMsg" class="result"></p></div></section>
+
+<section id="numbers" class="screen"><button class="back" data-go="home">← Home</button>
+<div class="panel"><div class="big" id="numEmoji">1️⃣</div><div class="english" id="numValue">One</div><div class="meaning" id="numBn">এক</div>
+<p>Count with Foxy! 🦊</p><button class="secondary" id="numHear">🔊 শুনি</button><button class="primary" id="numNext">Next ⭐</button><p id="numMsg" class="result"></p></div></section>
+
+<section id="colors" class="screen"><button class="back" data-go="home">← Home</button>
+<div class="panel"><div class="big" id="colorEmoji">🔴</div><div class="english" id="colorName">Red</div><div class="meaning" id="colorBn">লাল</div>
+<p id="shapeText">Circle • গোল</p><button class="secondary" id="colorHear">🔊 শুনি</button><button class="primary" id="colorNext">Next ⭐</button></div></section>
+
+<section id="daily" class="screen"><button class="back" data-go="home">← Home</button>
+<div class="panel"><div class="big">🦊⏰</div><h2>Today's 10 Minute Adventure</h2>
+<div id="dailySteps" class="cards" style="text-align:left"></div><button class="primary" id="dailyStart">Start Adventure 🚀</button><p id="dailyMsg" class="result"></p></div></section>
+
+<section id="progress" class="screen"><button class="back" data-go="home">← Home</button><div class="panel"><h2>🏆 My Rewards</h2><h1 id="level">Level 1</h1><p><b id="pStars">0</b> Stars</p><div class="bar"><i id="bar"></i></div><p id="levelText"></p><div class="badges"><div class="badge" id="b1"><span>🌱</span><small>First Step</small></div><div class="badge lock" id="b2"><span>⭐</span><small>10 Words</small></div><div class="badge lock" id="b3"><span>🏆</span><small>30 Words</small></div></div><div class="parent"><b>👨‍👩‍👧 Parent Corner</b><p>শিশুর চেষ্টা ও নিয়মিত অনুশীলনের প্রশংসা করুন। প্রতিদিন ১০–১৫ মিনিট আনন্দের সঙ্গে শেখাই যথেষ্ট। ❤️</p></div></div></section>
+</main><div id="toast" class="toast"></div>
+<script>
+const WORDS=[{"w": "cat", "m": "বিড়াল", "e": "🐱", "s": "This is a cat.", "cat": "Animals"}, {"w": "dog", "m": "কুকুর", "e": "🐶", "s": "This is a dog.", "cat": "Animals"}, {"w": "bird", "m": "পাখি", "e": "🐦", "s": "The bird can fly.", "cat": "Animals"}, {"w": "fish", "m": "মাছ", "e": "🐟", "s": "The fish can swim.", "cat": "Animals"}, {"w": "rabbit", "m": "খরগোশ", "e": "🐰", "s": "The rabbit is small.", "cat": "Animals"}, {"w": "lion", "m": "সিংহ", "e": "🦁", "s": "The lion is strong.", "cat": "Animals"}, {"w": "tiger", "m": "বাঘ", "e": "🐯", "s": "The tiger is fast.", "cat": "Animals"}, {"w": "elephant", "m": "হাতি", "e": "🐘", "s": "The elephant is big.", "cat": "Animals"}, {"w": "apple", "m": "আপেল", "e": "🍎", "s": "I eat an apple.", "cat": "Food"}, {"w": "banana", "m": "কলা", "e": "🍌", "s": "I like a banana.", "cat": "Food"}, {"w": "mango", "m": "আম", "e": "🥭", "s": "The mango is sweet.", "cat": "Food"}, {"w": "milk", "m": "দুধ", "e": "🥛", "s": "I drink milk.", "cat": "Food"}, {"w": "water", "m": "পানি", "e": "💧", "s": "I drink water.", "cat": "Food"}, {"w": "bread", "m": "রুটি", "e": "🍞", "s": "I eat bread.", "cat": "Food"}, {"w": "rice", "m": "ভাত", "e": "🍚", "s": "I eat rice.", "cat": "Food"}, {"w": "cake", "m": "কেক", "e": "🍰", "s": "The cake is yummy.", "cat": "Food"}, {"w": "sun", "m": "সূর্য", "e": "☀️", "s": "The sun is bright.", "cat": "Nature"}, {"w": "moon", "m": "চাঁদ", "e": "🌙", "s": "The moon is beautiful.", "cat": "Nature"}, {"w": "star", "m": "তারা", "e": "⭐", "s": "I see a star.", "cat": "Nature"}, {"w": "flower", "m": "ফুল", "e": "🌸", "s": "The flower is beautiful.", "cat": "Nature"}, {"w": "tree", "m": "গাছ", "e": "🌳", "s": "The tree is green.", "cat": "Nature"}, {"w": "rain", "m": "বৃষ্টি", "e": "🌧️", "s": "I like the rain.", "cat": "Nature"}, {"w": "book", "m": "বই", "e": "📚", "s": "This is my book.", "cat": "School"}, {"w": "pen", "m": "কলম", "e": "🖊️", "s": "This is my pen.", "cat": "School"}, {"w": "pencil", "m": "পেন্সিল", "e": "✏️", "s": "I have a pencil.", "cat": "School"}, {"w": "school", "m": "স্কুল", "e": "🏫", "s": "I go to school.", "cat": "School"}, {"w": "teacher", "m": "শিক্ষক", "e": "👩‍🏫", "s": "My teacher is kind.", "cat": "School"}, {"w": "friend", "m": "বন্ধু", "e": "🧑‍🤝‍🧑", "s": "You are my friend.", "cat": "People"}, {"w": "mother", "m": "মা", "e": "👩", "s": "My mother is kind.", "cat": "People"}, {"w": "father", "m": "বাবা", "e": "👨", "s": "My father is kind.", "cat": "People"}, {"w": "happy", "m": "খুশি", "e": "😊", "s": "I am happy.", "cat": "Feelings"}, {"w": "sad", "m": "দুঃখিত", "e": "😢", "s": "I am sad.", "cat": "Feelings"}, {"w": "good", "m": "ভালো", "e": "👍", "s": "I feel good.", "cat": "Feelings"}, {"w": "love", "m": "ভালোবাসা", "e": "❤️", "s": "I love my family.", "cat": "Feelings"}, {"w": "big", "m": "বড়", "e": "🐘", "s": "The elephant is big.", "cat": "Adjectives"}, {"w": "small", "m": "ছোট", "e": "🐭", "s": "The mouse is small.", "cat": "Adjectives"}, {"w": "red", "m": "লাল", "e": "🔴", "s": "The apple is red.", "cat": "Colors"}, {"w": "blue", "m": "নীল", "e": "🔵", "s": "The sky is blue.", "cat": "Colors"}, {"w": "green", "m": "সবুজ", "e": "🟢", "s": "The tree is green.", "cat": "Colors"}, {"w": "yellow", "m": "হলুদ", "e": "🟡", "s": "The sun is yellow.", "cat": "Colors"}];
+let data=JSON.parse(localStorage.getItem("littleEnglishComplete")||'{"stars":0,"learned":[],"streak":0,"last":""}');
+let sound=true,idx=0;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("littleEnglishComplete",JSON.stringify(data));update()}
+function update(){$("stars").textContent=data.stars;$("streak").textContent=data.streak;$("learned").textContent=data.learned.length}
+function go(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");if(id==="word")showWord();if(id==="words")showWords();if(id==="spelling")newSpell();if(id==="quiz")newQuiz();if(id==="speaking")newSpeaking();if(id==="progress")showProgress();scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function speak(t){if(!sound||!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}
+$("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"🔊":"🔇"}
+function activity(){let t=new Date().toISOString().slice(0,10);if(data.last!==t){let d=data.last?Math.round((new Date(t)-new Date(data.last))/86400000):1;data.streak=(data.last&&d===1)?data.streak+1:1;data.last=t}}
+function learn(w){if(!data.learned.includes(w)){data.learned.push(w);data.stars+=2}activity();save();toast("🌟 Great job! +2 Stars")}
+function toast(t){let x=$("toast");x.textContent=t;x.classList.add("show");if(window.kidsCelebrate)window.kidsCelebrate("jump");setTimeout(()=>x.classList.remove("show"),1400)}
+function showWord(){let x=WORDS[idx%WORDS.length];$("wordCard").innerHTML=`<div class="big">${x.e}</div><div class="english">${x.w}</div><div class="meaning">${x.m}</div><p>${x.s}</p><button class="secondary" id="whear">🔊 শুনি</button><button class="primary" id="wnext">Next ⭐</button>`;$("whear").onclick=()=>speak(x.w);$("wnext").onclick=()=>{idx++;showWord()}}
+function showWords(){$("categoryCount").textContent=WORDS.length+" words";$("wordList").innerHTML=WORDS.map(x=>`<div class="word"><span class="pic">${x.e}</span><div class="info"><b>${x.w}</b><small>${x.m} • ${x.cat}</small></div><button onclick="speak('${x.w}')">🔊</button></div>`).join("")}
+function newSpell(){idx=Math.floor(Math.random()*WORDS.length);let x=WORDS[idx];$("spellEmoji").textContent=x.e;$("spellMeaning").textContent=x.m;$("spellInput").value="";$("spellResult").textContent=""}
+$("check").onclick=()=>{let x=WORDS[idx],a=$("spellInput").value.trim().toLowerCase();if(a===x.w){$("spellResult").innerHTML="🎉 Excellent! +2 ⭐";$("spellResult").className="result good";learn(x.w)}else{$("spellResult").innerHTML="💛 আবার চেষ্টা করো। সঠিক spelling: <b>"+x.w+"</b>";$("spellResult").className="result bad"}};
+$("nextSpell").onclick=newSpell;$("listen").onclick=()=>speak(WORDS[idx].w);
+function newQuiz(){let x=WORDS[Math.floor(Math.random()*WORDS.length)],pool=[x];while(pool.length<4){let y=WORDS[Math.floor(Math.random()*WORDS.length)];if(!pool.includes(y))pool.push(y)}pool.sort(()=>Math.random()-.5);$("quizEmoji").textContent=x.e;$("quizResult").textContent="";$("options").innerHTML=pool.map(y=>`<button class="option" data-w="${y.w}">${y.w}</button>`).join("");document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{if(b.dataset.w===x.w){$("quizResult").textContent="🌟 Super! +2 Stars";$("quizResult").className="result good";learn(x.w)}else{$("quizResult").textContent="😊 Try again! Answer: "+x.w;$("quizResult").className="result bad"}})}
+let si=0;function newSpeaking(){si=Math.floor(Math.random()*WORDS.length);$("sentence").textContent=WORDS[si].s;$("speech").textContent=""}
+$("hear").onclick=()=>speak(WORDS[si].s);$("speakBtn").onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("speech").textContent="আগে শুনে নিজে বলো—এই ব্রাউজারে automatic check নেই।";return}let r=new R();r.lang="en-US";r.onresult=e=>{let got=e.results[0][0].transcript.toLowerCase().replace(/[.,!?]/g,""),tar=WORDS[si].s.toLowerCase().replace(/[.,!?]/g,"");if(got===tar){$("speech").textContent="🎉 Wonderful! +2 Stars";learn(WORDS[si].w)}else $("speech").textContent="💛 I heard: "+got+" — আবার বলো!"};r.start();$("speech").textContent="🎤 Listening..." };
+$("storyHear").onclick=()=>speak("Mimi is a little rabbit. Mimi sees a flower. The flower is beautiful. Mimi is happy!");
+$("storyDone").onclick=()=>{data.stars+=2;activity();save();$("storyMsg").textContent="🌟 Wonderful! তুমি গল্পটি পড়েছো!"};
+function showProgress(){let n=data.learned.length,level=Math.min(10,Math.floor(n/5)+1),pct=(n%5)/5*100;$("pStars").textContent=data.stars;$("level").textContent="Level "+level;$("bar").style.width=pct+"%";$("levelText").textContent=n>=40?"তুমি English Hero! 🏆":`আর ${Math.max(0,5-(n%5))}টি নতুন শব্দ শিখলে পরের Level! 🌈`;$("b2").classList.toggle("lock",n<10);$("b3").classList.toggle("lock",n<30)}
+update();
+</script>
+
+<script>
+(function(){
+const AZ=[
+["A","Apple","আপেল","🍎"],["B","Ball","বল","⚽"],["C","Cat","বিড়াল","🐱"],["D","Dog","কুকুর","🐶"],
+["E","Elephant","হাতি","🐘"],["F","Fish","মাছ","🐟"],["G","Goat","ছাগল","🐐"],["H","Hat","টুপি","🎩"],
+["I","Ice cream","আইসক্রিম","🍦"],["J","Juice","জুস","🧃"],["K","Kite","ঘুড়ি","🪁"],["L","Lion","সিংহ","🦁"],
+["M","Mango","আম","🥭"],["N","Nest","বাসা","🪺"],["O","Orange","কমলা","🍊"],["P","Pen","কলম","🖊️"],
+["Q","Queen","রানী","👑"],["R","Rabbit","খরগোশ","🐰"],["S","Sun","সূর্য","☀️"],["T","Tiger","বাঘ","🐯"],
+["U","Umbrella","ছাতা","☂️"],["V","Van","ভ্যান","🚐"],["W","Water","পানি","💧"],["X","Xylophone","জাইলোফোন","🎵"],
+["Y","Yo-yo","ইয়ো-ইয়ো","🪀"],["Z","Zoo","চিড়িয়াখানা","🦒"]
+];
+const NUM=[
+["1","One","এক","1️⃣"],["2","Two","দুই","2️⃣"],["3","Three","তিন","3️⃣"],["4","Four","চার","4️⃣"],["5","Five","পাঁচ","5️⃣"],
+["6","Six","ছয়","6️⃣"],["7","Seven","সাত","7️⃣"],["8","Eight","আট","8️⃣"],["9","Nine","নয়","9️⃣"],["10","Ten","দশ","🔟"],
+["11","Eleven","এগারো","1️⃣1️⃣"],["12","Twelve","বারো","1️⃣2️⃣"],["13","Thirteen","তেরো","1️⃣3️⃣"],["14","Fourteen","চৌদ্দ","1️⃣4️⃣"],
+["15","Fifteen","পনেরো","1️⃣5️⃣"],["16","Sixteen","ষোল","1️⃣6️⃣"],["17","Seventeen","সতেরো","1️⃣7️⃣"],["18","Eighteen","আঠারো","1️⃣8️⃣"],
+["19","Nineteen","উনিশ","1️⃣9️⃣"],["20","Twenty","বিশ","2️⃣0️⃣"]
+];
+const CS=[
+["🔴","Red","লাল","Circle • গোল"],["🔵","Blue","নীল","Square • চৌকো"],["🟢","Green","সবুজ","Triangle • ত্রিভুজ"],
+["🟡","Yellow","হলুদ","Circle • গোল"],["🟣","Purple","বেগুনি","Star • তারা"],["🟠","Orange","কমলা","Oval • ডিম্বাকৃতি"]
+];
+let ai=0,ni=0,ci=0;
+function renderAZ(){let x=AZ[ai];$("azEmoji").textContent=x[3];$("azLetter").textContent=x[0];$("azWord").textContent=x[1]+" — "+x[2];$("azSentence").textContent=x[0]+" is for "+x[1]+".";$("azMsg").textContent=""}
+function renderNum(){let x=NUM[ni];$("numEmoji").textContent=x[3];$("numValue").textContent=x[1];$("numBn").textContent=x[0]+" — "+x[2];$("numMsg").textContent=""}
+function renderCS(){let x=CS[ci];$("colorEmoji").textContent=x[0];$("colorName").textContent=x[1];$("colorBn").textContent=x[2];$("shapeText").textContent=x[3]}
+$("azHear").onclick=()=>speak($("azLetter").textContent+" is for "+$("azWord").textContent.split(" — ")[0]);
+$("azNext").onclick=()=>{let x=AZ[ai]; if(typeof learn==="function") learn(x[1].toLowerCase()); ai=(ai+1)%AZ.length;renderAZ()};
+$("numHear").onclick=()=>speak(NUM[ni][1]);
+$("numNext").onclick=()=>{data.stars+=1;activity();save();ni=(ni+1)%NUM.length;renderNum();toast("⭐ +1 Star")};
+$("colorHear").onclick=()=>speak(CS[ci][1]);
+$("colorNext").onclick=()=>{data.stars+=1;activity();save();ci=(ci+1)%CS.length;renderCS();toast("🎨 +1 Star")};
+
+const daily=[
+["🔤","A–Z","একটি letter ও word শিখি","alphabet"],
+["✏️","Spelling","একটি spelling চেষ্টা করি","spelling"],
+["🎯","Quiz","একটি picture quiz খেলি","quiz"],
+["🎤","Speaking","একটি বাক্য বলি","speaking"],
+["📖","Story","ছোট গল্প পড়ি","story"]
+];
+function renderDaily(){
+ $("dailySteps").innerHTML=daily.map((x,i)=>`<div class="adventure-step"><span class="step-icon">${x[0]}</span><div class="step-info"><b>${i+1}. ${x[1]}</b><small>${x[2]}</small></div><button class="secondary" data-daily="${x[3]}">Go</button></div>`).join("");
+ document.querySelectorAll("[data-daily]").forEach(b=>b.onclick=()=>{go(b.dataset.daily);});
+}
+$("dailyStart").onclick=()=>{data.stars+=1;activity();save();renderDaily();$("dailyMsg").textContent="🚀 Adventure শুরু! একে একে ৫টি কাজ শেষ করো।";toast("🦊 Foxy বলছে: Let's go!")};
+renderAZ();renderNum();renderCS();renderDaily();
+})();
+</script>
+
+
+<script>
+(function(){
+  const fox=document.getElementById("foxyReal"), layer=document.getElementById("sparkles");
+  if(!fox||!layer)return;
+  function fx(kind){
+    fox.classList.remove("happy","jump","wiggle"); void fox.offsetWidth; fox.classList.add(kind);
+    setTimeout(()=>fox.classList.remove(kind),1200);
+    const icons=["⭐","✨","💛","🌟"];
+    for(let i=0;i<7;i++){
+      const s=document.createElement("span"); s.className="spark";
+      s.textContent=icons[i%icons.length];
+      s.style.left=(35+Math.random()*30)+"%"; s.style.top=(38+Math.random()*18)+"%";
+      s.style.setProperty("--x",(Math.random()*180-90)+"px");
+      s.style.setProperty("--y",(-40-Math.random()*100)+"px");
+      s.style.animationDelay=(Math.random()*.08)+"s";
+      layer.appendChild(s); setTimeout(()=>s.remove(),1300);
+    }
+  }
+  window.kidsCelebrate=fx;
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".primary");
+    if(b && /Check|Next|⭐|Start|Go|শিখি|শেষ/i.test(b.textContent||"")) fx("happy");
+  });
+  setInterval(()=>{ if(Math.random()>.35) fx("wiggle"); },9000);
+})();
+</script>
+
+</body></html>
